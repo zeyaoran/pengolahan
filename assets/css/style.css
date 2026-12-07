@@ -1,0 +1,244 @@
+/* ===== style.css : tampilan clean, minimalis, profesional ===== */
+
+/* Warna yang dipakai di seluruh halaman */
+:root {
+    --warna-utama: #166534;
+    --warna-utama-gelap: #14532d;
+    --warna-teks: #1f2937;
+    --warna-redup: #6b7280;
+    --warna-garis: #e5e7eb;
+    --warna-latar: #f6f7f9;
+    --hijau-muda: #ecfdf3;
+    --merah: #b91c1c;
+    --merah-muda: #fef2f2;
+    --biru: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+
+/* Halaman: footer selalu menempel di bawah */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--warna-teks);
+    background: var(--warna-latar);
+}
+
+/* ----- Header ----- */
+.site-header {
+    background: #ffffff;
+    border-top: 4px solid var(--warna-utama);
+    border-bottom: 3px double var(--warna-garis);
+    padding: 20px 16px;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.logo { width: 64px; height: 64px; flex-shrink: 0; }
+
+.header-teks h1 { margin: 0; font-size: 21px; color: var(--warna-utama-gelap); }
+
+.header-teks .sekolah { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
+
+.header-teks .alamat { margin: 2px 0 0; font-size: 12px; color: var(--warna-redup); }
+
+/* ----- Isi utama & kartu ----- */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 16px 40px;
+}
+
+.kartu {
+    background: #ffffff;
+    border: 1px solid var(--warna-garis);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.kartu h3 { margin: 0 0 16px; font-size: 16px; }
+
+.kartu-form { max-width: 460px; margin-left: auto; margin-right: auto; }
+
+/* ----- Form ----- */
+.form-input label {
+    display: block;
+    margin: 14px 0 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-input input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-input input::placeholder { color: #9ca3af; }
+
+.form-input input:focus {
+    outline: none;
+    border-color: var(--warna-utama);
+    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
+}
+
+/* ----- Tombol ----- */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-tambah { background: var(--warna-utama); width: 100%; margin-top: 20px; }
+
+.btn-tambah:hover { background: var(--warna-utama-gelap); }
+
+.btn-detail {
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--biru);
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.btn-detail:hover { background: #dbeafe; }
+
+.btn-kembali { background: #4b5563; margin-top: 18px; }
+
+.btn-kembali:hover { background: #374151; }
+
+.btn-reset { background: #ffffff; color: var(--merah); border: 1px solid #fecaca; }
+
+.btn-reset:hover { background: var(--merah-muda); }
+
+.form-reset { text-align: right; }
+
+/* ----- Tabel ----- */
+.tabel-wrapper { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; border: 1px solid #d1d5db; }
+
+    th, td {
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 13px;
+        border: 1px solid #d1d5db;
+        white-space: nowrap;
+    }
+
+    th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--warna-redup);
+        background: #f3f4f6;
+    }
+
+    tbody tr:hover { background: #f9fafb; }
+
+.kosong { 
+    text-align: center; 
+    color: var(--warna-redup); 
+    padding: 28px; 
+    white-space: normal; }
+
+
+/* ----- Status Lulus (hijau) / Tidak Lulus (merah) ----- */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge.lulus { background: var(--hijau-muda); color: var(--warna-utama); }
+
+.badge.tidak-lulus { background: var(--merah-muda); color: var(--merah); }
+
+/* ----- Statistik ----- */
+.statistik {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.kotak-statistik {
+    background: #ffffff;
+    border: 1px solid var(--warna-garis);
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+
+.kotak-statistik span { display: block; font-size: 12px; font-weight: 600; color: var(--warna-redup); }
+
+.kotak-statistik strong { display: block; margin-top: 4px; font-size: 26px; }
+
+.kotak-statistik.tinggi strong { color: var(--warna-utama); }
+
+.kotak-statistik.rendah strong { color: var(--merah); }
+
+.kotak-statistik.total strong { color: var(--biru); }
+
+/* ----- Pesan sukses / error ----- */
+.pesan { padding: 11px 15px; margin-bottom: 20px; border-radius: 8px; font-size: 13px; }
+
+.pesan p { margin: 2px 0; }
+
+.pesan-sukses { background: var(--hijau-muda); border: 1px solid #bbf7d0; color: var(--warna-utama-gelap); }
+
+.pesan-error { background: var(--merah-muda); border: 1px solid #fecaca; color: #991b1b; }
+
+/* ----- Footer ----- */
+.site-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--warna-garis);
+    padding: 22px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--warna-redup);
+}
+
+.footer-inner { max-width: 1000px; margin: 0 auto; }
+
+.site-footer p { margin: 2px 0; }
+
+.footer-sekolah { font-size: 13px; font-weight: 700; color: var(--warna-teks); }
+
+.hak-cipta { margin-top: 10px !important; padding-top: 10px; border-top: 1px solid var(--warna-garis); }
+
+/* ----- Tampilan HP ----- */
+@media (max-width: 600px) {
+    .header-inner { flex-direction: column; text-align: center; gap: 10px; }
+    .header-teks h1 { font-size: 18px; }
+    .container { padding: 20px 12px 30px; }
+    .kartu { padding: 16px; }
+    .btn-reset { width: 100%; }
+}
